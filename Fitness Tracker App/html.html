@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fitness Tracker App - Multi Step</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <h1>Fitness Tracker App</h1>
+    <p class="lead">Add daily exercises, track duration and calories. Data stored locally (localStorage). Edit / delete entries. View weekly & monthly summaries.</p>
+
+    <!-- STEP 1 - BASIC INFO -->
+    <div class="step" id="step1">
+      <div>
+        <label for="date">Date</label>
+        <input type="date" id="date" required />
+      </div>
+
+      <div>
+        <label for="activityType">Exercise Type</label>
+        <select id="activityType">
+          <option value="Running">Running</option>
+          <option value="Walking">Walking</option>
+          <option value="Cycling">Cycling</option>
+          <option value="Push-ups">Push-ups</option>
+          <option value="Yoga">Yoga</option>
+          <option value="Gym / Weights">Gym / Weights</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="duration">Duration (minutes)</label>
+        <input type="number" id="duration" min="1" required />
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-primary" id="next1">Next</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 - CALORIES INFO -->
+    <div class="step" id="step2" style="display:none;">
+      <div>
+        <label for="weight">Your weight (kg) <span class="small">(optional, used for auto calories)</span></label>
+        <input type="number" id="weight" min="1" placeholder="e.g. 60" />
+      </div>
+
+      <div>
+        <label for="intensity">Intensity (for auto-calc)</label>
+        <select id="intensity">
+          <option value="manual">Manual calories (enter below)</option>
+          <option value="light">Light</option>
+          <option value="moderate">Moderate</option>
+          <option value="intense">Intense</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="calories">Calories burned</label>
+        <input type="number" id="calories" min="0" placeholder="Enter or use Auto-Calc" />
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-ghost" id="prev2">Previous</button>
+        <button class="btn" type="button" id="autoCalcBtn">Auto Calculate Calories</button>
+        <button class="btn btn-primary" id="next2">Next</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 - SUMMARY -->
+    <div class="step" id="step3" style="display:none;">
+      <div class="summary" id="summary">
+        <div class="card">
+          <div class="small">Total Minutes (filtered)</div>
+          <div id="totalMinutes" class="big">0</div>
+        </div>
+        <div class="card">
+          <div class="small">Total Calories (filtered)</div>
+          <div id="totalCalories" class="big">0</div>
+        </div>
+        <div class="card">
+          <div class="small">Entries</div>
+          <div id="entryCount" class="big">0</div>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label class="small">Filter:</label>
+        <select id="filterRange">
+          <option value="all">All</option>
+          <option value="7d">Last 7 days</option>
+          <option value="month">This month</option>
+        </select>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-ghost" id="prev3">Previous</button>
+        <button class="btn btn-primary" id="next3">Next</button>
+      </div>
+    </div>
+
+    <!-- STEP 4 - ACTIVITY TABLE -->
+    <div class="step" id="step4" style="display:none;">
+      <table id="activityTable">
+        <thead>
+          <tr><th>Date</th><th>Exercise</th><th>Duration (min)</th><th>Calories</th><th>Actions</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="nav-buttons">
+        <button class="btn btn-ghost" id="prev4">Previous</button>
+        <button class="btn btn-primary" id="next4">Next</button>
+      </div>
+    </div>
+
+    <!-- STEP 5 - FEEDBACK -->
+    <div class="step" id="step5" style="display:none;">
+      <h2>Feedback & Performance</h2>
+      <p id="weeklyFeedback"></p>
+      <p id="monthlyFeedback"></p>
+      <p id="motivationMessage" style="font-weight:bold;"></p>
+
+      <div class="nav-buttons">
+        <button class="btn btn-ghost" id="prev5">Previous</button>
+        <button class="btn btn-primary" id="finishBtn">Finish</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
