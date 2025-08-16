@@ -33,13 +33,6 @@ The app is designed to help users **track workouts, monitor diet, and stay consi
 - `screenshots/` → (Optional) App UI screenshots  
 
 ---
-## 🚀 Live Demo
-Check out the live version of the project here:  
-👉 [Fitness App Live Demo](https://nainsi-99.github.io/Fitness-App/)
-
-
-
----
 
 ## 🔧 How to Use
 1. Open the live link.  
